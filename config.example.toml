@@ -1,0 +1,53 @@
+# Copy to ~/.config/jpp-s3-backup/config.toml and adjust.
+
+bucket = "jpp-s3-backup"
+region = "us-east-1"
+
+# Optional path inside the bucket for the repository.
+# prefix = "mac"
+
+# The directory to back up, as an absolute path.
+root = "/Users/jplein"
+
+# Optional fixed host name to record in snapshots. macOS can change its
+# hostname with the network, which would split the snapshot history and the
+# retention policy across several names.
+host = "Le-Tigre"
+
+# restic exclude patterns, passed to restic unchanged:
+# https://restic.readthedocs.io/en/stable/040_backup.html#excluding-files
+#
+# restic excludes nothing by default; only what is listed here is skipped.
+# Paths are not expanded, so write them out in full (no ~ or $HOME). A bare
+# name such as "node_modules" matches a file or directory of that name anywhere.
+exclude = [
+  # Caches and trash
+  "/Users/jplein/Library/Caches", # includes the Bazel and Bazelisk caches
+  "/Users/jplein/.cache",
+  "/Users/jplein/.Trash",
+
+  # Downloaded packages and build output that can be regenerated
+  "/Users/jplein/.npm",
+  "/Users/jplein/Library/pnpm",
+  "/Users/jplein/.cargo/registry",
+  "/Users/jplein/.rustup",
+  "/Users/jplein/go/pkg/mod",
+  "/Users/jplein/Library/Developer/Xcode/DerivedData",
+  "node_modules",
+
+  # Docker's virtual machine disk image
+  "/Users/jplein/Library/Containers/com.docker.docker",
+]
+
+# Also skip any directory that contains a CACHEDIR.TAG file
+# (https://bford.info/cachedir/).
+exclude_caches = true
+
+# Optional. Applied with `restic forget --prune` after each backup in which
+# every file could be read. Remove this section to keep every snapshot.
+# Also available: keep_last.
+[retention]
+keep_daily = 7
+keep_weekly = 4
+keep_monthly = 12
+keep_yearly = 3

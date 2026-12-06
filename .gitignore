@@ -1,0 +1,8 @@
+.DS_Store
+
+# Nix / direnv
+/result
+/.direnv/
+
+# Go
+/jpp-s3-backup
